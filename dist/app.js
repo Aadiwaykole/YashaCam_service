@@ -61,3 +61,25 @@ if(themeToggle){
  window.addEventListener('storage',event=>{if(event.key==='yashacam-theme'){document.documentElement.dataset.theme=event.newValue==='dark'?'dark':'light';syncTheme()}});
  syncTheme();
 }
+
+/* Property links preselect the society enquiry without bypassing validation. */
+const requestedProperty = new URLSearchParams(location.search).get('property');
+if(requestedProperty){document.querySelectorAll('form[data-quote]').forEach(form=>{const field=form.elements['Property type'];if(field&&[...field.options].some(o=>o.value===requestedProperty))field.value=requestedProperty;});}
+/* Only genuine approved entries are displayed; ten empty slots are provided in the source file. */
+const societyDetails=[...document.querySelectorAll('[data-societies]')];
+if(societyDetails.length){
+ let societyData;
+ const loadSocieties=()=>societyData ||= fetch('/assets/society-clients.json').then(response=>{if(!response.ok)throw Error('Portfolio unavailable');return response.json()}).then(items=>Array.isArray(items)?items.filter(x=>x&&typeof x.name==='string'&&x.name.trim()).slice(0,10):[]);
+ societyDetails.forEach(details=>details.addEventListener('toggle',async()=>{
+  if(!details.open || details.dataset.loaded)return;
+  const status=details.querySelector('.society-status'), list=details.querySelector('.society-list');
+  status.textContent='Loading society portfolio…';
+  try{
+   const entries=await loadSocieties();
+   if(!entries.length){status.textContent='Society client references are available on request. The approved portfolio will be added here.';details.dataset.loaded='true';return}
+   list.replaceChildren();
+   entries.forEach(entry=>{const item=document.createElement('li'),name=document.createElement('strong');name.textContent=entry.name.trim();item.append(name);if(typeof entry.location==='string'&&entry.location.trim()){const locationLabel=document.createElement('small');locationLabel.textContent=entry.location.trim();item.append(locationLabel)}list.append(item)});
+   list.hidden=false;status.hidden=true;details.dataset.loaded='true';
+  }catch(e){status.textContent='The portfolio is temporarily unavailable. Contact our team for society references.';societyData=undefined;}
+ }));
+}

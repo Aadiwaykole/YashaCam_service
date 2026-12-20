@@ -36,3 +36,40 @@ html[data-theme=dark] .mobile-actions{background:#075365}
 @media(max-width:900px){html[data-theme=dark] .links{background:#10282e;box-shadow:0 12px 20px #0005}.nav{gap:12px}}
 @media(max-width:600px){.nav{gap:9px}.theme-toggle{width:40px;height:40px;flex-basis:40px}.mobile-actions a{padding:9px}}
 @media(max-width:600px){body{padding-bottom:58px}}
+
+/* Compact client cards, society solutions and additional services */
+.client-grid.client-portfolio{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;background:transparent;border:0}
+.client-grid.client-portfolio .client-logo-card{min-width:0;height:110px;min-height:110px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:11px;transition:transform .22s ease,box-shadow .22s ease;overflow:hidden;text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.client-grid.client-portfolio .client-logo-card img{width:100%;max-width:140px;height:80px;max-height:80px;object-fit:contain}
+.client-grid.client-portfolio .client-logo-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px #091e2920}
+.client-text-card strong{font-size:23px;color:#075365;line-height:1.1}
+.client-text-card span{color:#10282e;font-size:11px;font-weight:700;line-height:1.25}
+.client-text-card small{font-size:10px;color:#576b71}
+.society-feature{display:grid;grid-template-columns:1fr 1.08fr;gap:40px;align-items:center}
+.society-feature>img{width:100%;height:100%;min-height:420px;max-height:660px;object-fit:cover;border-radius:12px;box-shadow:0 14px 36px #0d303b18}
+.society-content h2{margin:14px 0;line-height:1.12}
+.society-clients{margin-top:20px;border:1px solid var(--line);border-radius:9px;background:var(--light);overflow:hidden}
+.society-clients summary{padding:16px 19px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;cursor:pointer;list-style:none;color:var(--ink)}
+.society-clients summary::-webkit-details-marker{display:none}
+.society-chevron{font-size:24px;color:var(--teal);transition:transform .22s}
+.society-clients[open] .society-chevron{transform:rotate(180deg)}
+.society-client-body{padding:0 19px 16px}
+.society-status{margin:0;color:var(--muted);font-size:14px}
+.society-list{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.society-list[hidden]{display:none}
+.society-list li{border:1px solid var(--line);border-radius:7px;padding:12px;background:var(--white)}
+.society-list strong,.society-list small{display:block}
+.society-list small{color:var(--muted)}
+.instagram-link,.footer .instagram-link{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.instagram-link svg,.instagram-button svg{flex:none}
+.instagram-link:hover{color:#b3377e}
+.branch-label{display:inline-block;padding:3px 8px;margin-left:5px;border-radius:5px;background:var(--teal);color:#fff;font-size:11px;vertical-align:middle}
+.branch-label.secondary-branch{background:var(--light);border:1px solid var(--line);color:var(--ink)}
+.product-art.photo-art{padding:0}
+.product-art.photo-art img{height:100%;width:100%;object-fit:cover}
+html[data-theme=dark] .client-grid.client-portfolio{background:transparent;border:0}
+html[data-theme=dark] .client-grid.client-portfolio .client-logo-card{background:#fff;border-color:#335059}
+@media (max-width:1100px){.client-grid.client-portfolio{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:800px){.client-grid.client-portfolio{grid-template-columns:repeat(4,minmax(0,1fr))}.society-feature{grid-template-columns:1fr;gap:25px}.society-feature>img{min-height:0;max-height:390px}}
+@media (max-width:520px){.client-grid.client-portfolio{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.client-grid.client-portfolio .client-logo-card{height:82px;min-height:82px;padding:6px}.client-grid.client-portfolio .client-logo-card img{max-height:65px}.client-text-card strong{font-size:17px}.client-text-card span{font-size:9px}.society-list{grid-template-columns:1fr}.society-content .actions>.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.client-grid.client-portfolio .client-logo-card,.society-chevron{transition:none}}
